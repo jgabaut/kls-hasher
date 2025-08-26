@@ -8,7 +8,7 @@ AC_ARG_ENABLE([debug],  [AS_HELP_STRING([--enable-debug], [Enable debug build])]
 AM_CONDITIONAL([DEBUG_BUILD], [test "$enable_debug" = "yes"])
 if test "$host_os" = "mingw32"; then
   echo "Building for mingw32: [$host_cpu-$host_vendor-$host_os]"
-  AC_SUBST([KLS_HASHER_CFLAGS], ["-I/usr/x86_64-w64-mingw32/include -static -fstack-protector -DMINGW32_BUILD"])
+  AC_SUBST([KLS_HASHER_CFLAGS], ["-I/usr/x86_64-w64-mingw32/include -static -fstack-protector -DMINGW32_BUILD -I./koliseo/src"])
   AC_SUBST([KLS_HASHER_LDFLAGS], ["-L/usr/x86_64-w64-mingw32/lib"])
   AC_SUBST([CCOMP], ["/usr/bin/x86_64-w64-mingw32-gcc"])
   AC_SUBST([OS], ["w64-mingw32"])
@@ -16,15 +16,15 @@ if test "$host_os" = "mingw32"; then
 fi
 if test "$host_os" = "darwin"; then
   echo "Building for macos: [$host_cpu-$host_vendor-$host_os]"
-  AC_SUBST([KLS_HASHER_CFLAGS], [""])
+  AC_SUBST([KLS_HASHER_CFLAGS], ["-I./koliseo/src"])
   AC_SUBST([KLS_HASHER_LDFLAGS], [""])
   AC_SUBST([OS], ["darwin"])
   AC_SUBST([TARGET], ["kls_hasher"])
 fi
 if test "$host_os" = "linux-gnu"; then
   echo "Building for Linux: [$host_cpu-$host_vendor-$host_os]"
-  AC_SUBST([HW_CFLAGS], [""])
-  AC_SUBST([HW_LDFLAGS], [""])
+  AC_SUBST([KLS_HASHER_CFLAGS], ["-I./koliseo/src"])
+  AC_SUBST([KLS_HASHER_LDFLAGS], [""])
   AC_SUBST([OS], ["Linux"])
   AC_SUBST([TARGET], ["kls_hasher"])
 fi

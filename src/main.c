@@ -18,6 +18,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
+#define KLS_GULP_IMPLEMENTATION
+#include <kls_gulp.h>
 #include <koliseo.h>
 #include "anvil__kls_hasher.h"
 

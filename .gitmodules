@@ -4,3 +4,6 @@
 [submodule "invil"]
 	path = invil
 	url = git@github.com:jgabaut/invil
+[submodule "koliseo"]
+	path = koliseo
+	url = git@github.com:jgabaut/koliseo.git

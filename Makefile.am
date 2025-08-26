@@ -5,9 +5,9 @@ SHELL := /bin/bash
 MACHINE := $$(uname -m)
 PACK_NAME = $(TARGET)-$(VERSION)-$(OS)-$(MACHINE)
 kls_hasher_SOURCES = src/main.c
-LDADD = $(HW_LDFLAGS)
+LDADD = $(KLS_HASHER_LDFLAGS)
 AM_LDFLAGS = -O2
-AM_CFLAGS = $(HW_CFLAGS) -O2 -Werror -Wpedantic -Wall
+AM_CFLAGS = $(KLS_HASHER_CFLAGS) -O2 -Werror -Wpedantic -Wall
 if DEBUG_BUILD
 AM_LDFLAGS += -ggdb -O0
 AM_CFLAGS += ""
